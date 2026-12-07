@@ -1,0 +1,74 @@
+{
+  "name": "ProjectVersion",
+  "type": "object",
+  "description": "Snapshot of a project timeline for version history",
+  "properties": {
+    "project_id": {
+      "type": "string"
+    },
+    "version_no": {
+      "type": "number"
+    },
+    "timeline_json": {
+      "type": "string"
+    },
+    "timeline_file_url": {
+      "type": "string"
+    },
+    "reason": {
+      "type": "string",
+      "enum": [
+        "autosave",
+        "manual",
+        "pre_export",
+        "restore"
+      ],
+      "default": "autosave"
+    },
+    "label": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "project_id"
+  ],
+  "rls": {
+    "create": true,
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

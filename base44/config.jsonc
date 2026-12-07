@@ -1,0 +1,13 @@
+// Base44 Project Configuration - Advarix Studio
+// Docs: https://docs.base44.com/developers/backend/overview/project-structure
+{
+  "name": "Advarix Studio",
+  "description": "AI-assisted video editor for small businesses, sellers and creators.",
+  "visibility": "public",
+  "site": {
+    "installCommand": "npm install",
+    "buildCommand": "npm run build",
+    "serveCommand": "npm run dev",
+    "outputDirectory": "./dist"
+  }
+}

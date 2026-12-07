@@ -1,0 +1,65 @@
+{
+  "name": "Template",
+  "type": "object",
+  "description": "Template gallery item (timeline with placeholders)",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "intro",
+        "promo",
+        "product_ad",
+        "social",
+        "slideshow",
+        "announcement",
+        "event",
+        "other"
+      ]
+    },
+    "aspect_ratio": {
+      "type": "string"
+    },
+    "timeline_json": {
+      "type": "string"
+    },
+    "preview_url": {
+      "type": "string"
+    },
+    "is_pro": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_published": {
+      "type": "boolean",
+      "default": true
+    },
+    "description": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "category"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": true,
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "name": "LicenseRecord",
+  "type": "object",
+  "description": "Proof of licence for stock, music, fonts, stickers and AI media",
+  "properties": {
+    "asset_ref": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string",
+      "description": "Pexels, Pixabay, Google Fonts, ElevenLabs, OpenAI, admin library..."
+    },
+    "license_name": {
+      "type": "string"
+    },
+    "license_url": {
+      "type": "string"
+    },
+    "attribution_text": {
+      "type": "string"
+    },
+    "commercial_use": {
+      "type": "boolean",
+      "default": true
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "checked_at": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "provider"
+  ],
+  "rls": {
+    "create": true,
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

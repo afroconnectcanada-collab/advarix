@@ -1,0 +1,86 @@
+{
+  "name": "LibraryAsset",
+  "type": "object",
+  "description": "Admin-managed asset packs: music, sound effects, stickers, overlays, fonts",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "music",
+        "sfx",
+        "sticker",
+        "overlay",
+        "font"
+      ]
+    },
+    "pack": {
+      "type": "string",
+      "description": "Pack name"
+    },
+    "url": {
+      "type": "string"
+    },
+    "preview_url": {
+      "type": "string"
+    },
+    "duration_ms": {
+      "type": "number"
+    },
+    "mood": {
+      "type": "string"
+    },
+    "genre": {
+      "type": "string"
+    },
+    "bpm": {
+      "type": "number"
+    },
+    "license_name": {
+      "type": "string"
+    },
+    "license_url": {
+      "type": "string"
+    },
+    "attribution_text": {
+      "type": "string"
+    },
+    "commercial_use": {
+      "type": "boolean",
+      "default": true
+    },
+    "is_pro": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_published": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "name",
+    "kind",
+    "url"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": true,
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

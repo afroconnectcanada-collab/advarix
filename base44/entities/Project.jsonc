@@ -1,0 +1,107 @@
+{
+  "name": "Project",
+  "type": "object",
+  "description": "A video project. The timeline JSON is the single source of truth for the edit.",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "aspect_ratio": {
+      "type": "string",
+      "enum": [
+        "16:9",
+        "9:16",
+        "1:1",
+        "4:5",
+        "21:9",
+        "custom"
+      ],
+      "default": "16:9"
+    },
+    "width": {
+      "type": "number"
+    },
+    "height": {
+      "type": "number"
+    },
+    "fps": {
+      "type": "number",
+      "default": 30
+    },
+    "duration_ms": {
+      "type": "number",
+      "default": 0
+    },
+    "timeline_json": {
+      "type": "string",
+      "description": "Serialized timeline (see src/editor/timeline.js)"
+    },
+    "timeline_file_url": {
+      "type": "string",
+      "description": "Used instead of timeline_json when the timeline is very large"
+    },
+    "thumbnail_url": {
+      "type": "string"
+    },
+    "brand_kit_id": {
+      "type": "string"
+    },
+    "template_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "archived",
+        "deleted"
+      ],
+      "default": "active"
+    },
+    "last_opened_at": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name"
+  ],
+  "rls": {
+    "create": true,
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

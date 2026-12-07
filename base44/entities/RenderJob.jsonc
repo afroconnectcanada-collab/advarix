@@ -1,0 +1,111 @@
+{
+  "name": "RenderJob",
+  "type": "object",
+  "description": "Export job sent to the cloud render provider",
+  "properties": {
+    "project_id": {
+      "type": "string"
+    },
+    "owner_id": {
+      "type": "string"
+    },
+    "preset": {
+      "type": "string"
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "mp4",
+        "mov",
+        "gif",
+        "mp3"
+      ]
+    },
+    "codec": {
+      "type": "string",
+      "enum": [
+        "h264",
+        "h265"
+      ],
+      "default": "h264"
+    },
+    "resolution": {
+      "type": "string",
+      "enum": [
+        "sd",
+        "hd",
+        "1080",
+        "4k"
+      ]
+    },
+    "fps": {
+      "type": "number"
+    },
+    "provider": {
+      "type": "string",
+      "default": "shotstack"
+    },
+    "provider_job_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "queued",
+        "rendering",
+        "done",
+        "failed",
+        "cancelled"
+      ],
+      "default": "queued"
+    },
+    "progress": {
+      "type": "number",
+      "default": 0
+    },
+    "credits_reserved": {
+      "type": "number",
+      "default": 0
+    },
+    "credits_charged": {
+      "type": "number",
+      "default": 0
+    },
+    "output_url": {
+      "type": "string"
+    },
+    "error": {
+      "type": "string"
+    },
+    "duration_ms": {
+      "type": "number"
+    },
+    "watermarked": {
+      "type": "boolean",
+      "default": false
+    },
+    "finished_at": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "project_id"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": false,
+    "delete": false
+  }
+}

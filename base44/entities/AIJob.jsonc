@@ -1,0 +1,79 @@
+{
+  "name": "AIJob",
+  "type": "object",
+  "description": "AI task: captions, text-to-speech, etc.",
+  "properties": {
+    "owner_id": {
+      "type": "string"
+    },
+    "project_id": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "captions",
+        "tts",
+        "silence",
+        "bg_removal",
+        "scene_detect",
+        "highlights",
+        "generation",
+        "translate"
+      ]
+    },
+    "provider": {
+      "type": "string"
+    },
+    "input_ref": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "queued",
+        "processing",
+        "done",
+        "failed"
+      ],
+      "default": "queued"
+    },
+    "credits_reserved": {
+      "type": "number",
+      "default": 0
+    },
+    "credits_charged": {
+      "type": "number",
+      "default": 0
+    },
+    "result_json": {
+      "type": "string"
+    },
+    "result_url": {
+      "type": "string"
+    },
+    "error": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "type"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": false,
+    "delete": false
+  }
+}

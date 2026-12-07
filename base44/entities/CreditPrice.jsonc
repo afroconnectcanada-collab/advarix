@@ -1,0 +1,52 @@
+{
+  "name": "CreditPrice",
+  "type": "object",
+  "description": "Credits charged per action (admin editable)",
+  "properties": {
+    "action": {
+      "type": "string",
+      "enum": [
+        "render_minute_hd",
+        "render_minute_1080",
+        "render_minute_4k",
+        "captions_minute",
+        "tts_1000_chars",
+        "translate_1000_chars",
+        "bg_removal_image",
+        "ai_generation"
+      ]
+    },
+    "credits": {
+      "type": "number"
+    },
+    "provider_cost_usd": {
+      "type": "number",
+      "description": "Estimated provider cost per unit"
+    },
+    "note": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "action",
+    "credits"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": true,
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

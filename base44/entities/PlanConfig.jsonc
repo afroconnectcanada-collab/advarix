@@ -1,0 +1,84 @@
+{
+  "name": "PlanConfig",
+  "type": "object",
+  "description": "Limits per plan (admin editable)",
+  "properties": {
+    "plan": {
+      "type": "string",
+      "enum": [
+        "free",
+        "pro_monthly",
+        "pro_annual",
+        "lifetime"
+      ]
+    },
+    "label": {
+      "type": "string"
+    },
+    "price_cents": {
+      "type": "number"
+    },
+    "stripe_price_id": {
+      "type": "string"
+    },
+    "max_resolution": {
+      "type": "string",
+      "enum": [
+        "hd",
+        "1080",
+        "4k"
+      ]
+    },
+    "watermark": {
+      "type": "boolean",
+      "default": false
+    },
+    "monthly_credits": {
+      "type": "number"
+    },
+    "storage_gb": {
+      "type": "number"
+    },
+    "max_upload_mb": {
+      "type": "number"
+    },
+    "max_project_minutes": {
+      "type": "number"
+    },
+    "allow_formats": {
+      "type": "array",
+      "description": "Allowed export formats",
+      "items": {
+        "type": "string"
+      }
+    },
+    "features": {
+      "type": "array",
+      "description": "Feature flags",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "plan"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": true,
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

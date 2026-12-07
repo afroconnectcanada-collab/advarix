@@ -1,0 +1,56 @@
+{
+  "name": "CreditLedger",
+  "type": "object",
+  "description": "Every credit movement. Balance = sum of amounts.",
+  "properties": {
+    "owner_id": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "grant",
+        "purchase",
+        "reserve",
+        "commit",
+        "refund",
+        "adjust"
+      ]
+    },
+    "amount": {
+      "type": "number",
+      "description": "Positive adds credits, negative removes"
+    },
+    "job_ref": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "balance_after": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "owner_id",
+    "type",
+    "amount"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": false,
+    "delete": false
+  }
+}

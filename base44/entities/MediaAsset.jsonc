@@ -1,0 +1,134 @@
+{
+  "name": "MediaAsset",
+  "type": "object",
+  "description": "Imported or generated media",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "video",
+        "audio",
+        "image"
+      ]
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "upload",
+        "stock",
+        "ai",
+        "recording",
+        "template",
+        "library"
+      ],
+      "default": "upload"
+    },
+    "folder_id": {
+      "type": "string"
+    },
+    "original_url": {
+      "type": "string",
+      "description": "Full-quality file used for export"
+    },
+    "proxy_url": {
+      "type": "string",
+      "description": "Low-resolution copy used for smooth editing (optional)"
+    },
+    "thumbnail_url": {
+      "type": "string"
+    },
+    "waveform": {
+      "type": "array",
+      "description": "Audio peaks 0..1 for drawing waveforms",
+      "items": {
+        "type": "number"
+      }
+    },
+    "duration_ms": {
+      "type": "number"
+    },
+    "width": {
+      "type": "number"
+    },
+    "height": {
+      "type": "number"
+    },
+    "fps": {
+      "type": "number"
+    },
+    "size_mb": {
+      "type": "number"
+    },
+    "has_audio": {
+      "type": "boolean",
+      "default": true
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "uploading",
+        "processing",
+        "ready",
+        "failed"
+      ],
+      "default": "ready"
+    },
+    "license_id": {
+      "type": "string",
+      "description": "LicenseRecord id for stock/library/AI media"
+    },
+    "tags": {
+      "type": "array",
+      "description": "Search tags",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "name",
+    "type"
+  ],
+  "rls": {
+    "create": true,
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
